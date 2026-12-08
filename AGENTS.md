@@ -32,7 +32,7 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 
 - 组织头像、简介、链接在 GitHub 的组织设置里,不在本仓库中。头像没有 API,需要在网页上传 `profile/assets/avatar.png`。仓库里改了头像文件,并不会改变组织页面。
 - 根目录 `README.md` 不是组织主页。改组织主页要改 `profile/` 下的文件。
-- `profile/assets/logo.svg` 和 `avatar.png` 是 Pinshuo.Docs 的占位标志。换正式标志时两个文件一起更新。
+- `profile/assets/logo.svg` 和 `avatar.png` 与 Pinshuo.Docs 的 `public/logo.svg` 是同一个标志(拼图式对话气泡)。换标志时两个文件一起更新。
 - Git 远端:本仓库的工作流形态是 `local-hub-source`(见 mono 根目录 `.hagicode/monospecs.yaml` 的 `metadata.workflow`)。`origin` 是本地 hub(`http://192.168.50.148:30500/Pinshuo-org/.github.git`),`github` 是 GitHub 公开主机。提交在 `main` 上,推送到 `origin`。不要直接推送到 `github`,不要强制推送。
 
 ## 不要碰
