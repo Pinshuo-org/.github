@@ -10,7 +10,8 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 
 - `profile/README.md`:英文版组织主页,GitHub 组织页面读取的就是这个文件。
 - `profile/README.<locale>.md`:其余 9 个语言版本(zh-CN、zh-Hant、ja-JP、ko-KR、de-DE、fr-FR、es-ES、pt-BR、ru-RU)。
-- `profile/assets/`:`logo.svg` 和 `avatar.png`(500×500 PNG)。
+- `profile/assets/`:`logo.svg` 和 `avatar.png`(500×500 PNG),以及三张主页配图 `org-session`、`org-architecture`、`org-multi`(AVIF,每张有 `.zh` 和 `.en` 两个版本)。
+- `assets-src/`:三张配图的生成脚本(见下面「配图」)。
 - `LICENSE`(Apache-2.0)、`NOTICE`:许可证与版权声明。
 - `README.md`:本仓库自身的说明,不显示在组织主页上。
 
@@ -18,13 +19,31 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 
 本仓库没有构建脚本、测试脚本、检查脚本,也没有 CI 配置(无 `.github/workflows`)。验证靠读文件。以下是可以手动运行的只读结构检查,不是仓库内的脚本:
 
-- `grep -c '^## ' profile/README*.md`:每个文件应为 4 个二级标题。
+- `grep -c '^## ' profile/README*.md`:每个文件应为 5 个二级标题(一览、整体结构、常见问题、仓库、许可证)。
 - `grep -c 'href=' profile/README*.md`:每个文件应为 13 个链接。
 - `file profile/assets/avatar.png`:应为 `500 x 500`。
+- `grep -c 'assets/org-' profile/README*.md`:每个文件应为 3(三张配图)。
+
+## 配图
+
+三张图用 `epic-infographics` 技能的「剖面图」(cutaway)风格画,和 `pinshuo-mini` 的 `docs/images/` 同一套画法。`assets-src/` 下每个 `org-*.mjs` 同时生成中英文两份 HTML,技能的检查脚本预检,渲染成 PNG,再转成 AVIF 写进 `profile/assets/`。PNG 只是中间产物(`assets-src/out/`,已忽略)。
+
+```bash
+cd assets-src
+npm install                                  # 只需要 sharp
+export EPIC_SKILL=<epic-infographics 技能目录>   # 要装过 playwright 和 chromium
+./make.sh org-session 1200 630
+./make.sh org-architecture 1200 780
+./make.sh org-multi 1200 760
+```
+
+- zh-CN 版 README 引用 `.zh.avif`,其余 9 个版本引用 `.en.avif`(图里的文字只有中英文两种)。图下的 alt 文字各用各的语言。
+- 图上的事实来自文档站「产品概览」「架构总览」「多引擎拼音」「多引擎语音」。产品或文档变了,先改脚本里的文字再重画;例句和候选词是演示,图上已标明。图上不画「是否在真桌面验证过」。
 
 ## 约定
 
-- 10 个语言版本的结构保持一致:相同的二级标题数量、相同的语言切换链接行。改一个版本,同步改全部 10 个。
+- 10 个语言版本的结构保持一致:相同的二级标题数量、相同的语言切换链接行、相同位置的三张配图。改一个版本,同步改全部 10 个。
+- 「常见问题」一节是 3 问 3 答,事实来自文档站 FAQ(`Pinshuo.Docs` 的 `faq/`),改其中一边要同步另一边和全部 10 个语言版本。数字(如每个键多约 3.4 到 4.5 毫秒)只引用文档站「实测数据」里已有的单机实测,不要写成「感觉不到差别」。
 - 文档链接:zh-CN 版指向中文路径(`https://pinshuo.hagicode.com/`、`/product-overview/`),其余版本指向 `/en-US/`,因为文档站目前只有简体中文和英文。
 - 各语言版本用各自的语言写;本文件与根目录 `README.md` 用中文。
 

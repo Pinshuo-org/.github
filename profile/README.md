@@ -33,6 +33,8 @@
 
 ---
 
+![Pinshuo cross-section: keys and voice come in, share one session, and land in the app you are using.](./assets/org-session.en.avif)
+
 ## At a glance
 
 - **One session.** Pinyin and voice are finished in the same input session, so you don't switch between the two input modes.
@@ -43,6 +45,26 @@
 ## How it fits together
 
 Native frontend → Gateway container → several backend containers (pinyin, voice). The Gateway aggregates, picks and ranks the results and hands them back to the frontend. Everything except the frontend is deployed as containers.
+
+![Pinshuo architecture: native frontend, Gateway, and swappable backend containers for pinyin and voice.](./assets/org-architecture.en.avif)
+
+![Several engines at once: pinyin results fused into one candidate list; voice results merged, or put to a choice card.](./assets/org-multi.en.avif)
+
+## FAQ
+
+**Why containerize an input method?**
+
+The Gateway and the backend engines run as containers; the frontend stays native because it plugs into your system's input method framework. That lets you swap an engine without touching the frontend, keeps a failing engine from stalling typing (health checks, timeout fallback, reconnection), and lets backends sit on this machine, the LAN or a remote host. The price: rootless podman, extra memory, and a few extra milliseconds per key (measured once, on one machine: about 3.4 to 4.5 ms for the engine part).
+
+**How does Pinshuo mini differ from the full Pinshuo?**
+
+[Pinshuo mini](https://github.com/Pinshuo-org/pinshuo-mini) is the trimmed-down version: pinyin only, one pinyin backend at a time (Wanxiang by default), candidates in each framework's own window, no UI helper process, and still a trial version. The full Pinshuo puts pinyin and voice in one session, lets each use several engines at once with the best result picked, and has a UI helper that draws candidate cards and the voice panel. The mini protocol is a subset of the full one, and the two can be installed side by side.
+
+**Which one should I install?**
+
+Voice input or several engines at once: the full Pinshuo (voice is on Linux only for now). Pinyin only, or to see what "frontend and engine apart" looks like: Pinshuo mini. Just one good Wanxiang pinyin: install Wanxiang directly, which is simpler and more mature.
+
+More answers: [FAQ](https://pinshuo.hagicode.com/en-US/faq/) · [Pinshuo mini vs. installing Wanxiang directly](https://pinshuo.hagicode.com/en-US/compare/).
 
 ## Repositories
 

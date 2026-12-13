@@ -33,6 +33,8 @@
 
 ---
 
+![Pinshuo en corte transversal: teclado y voz entran en una misma sesión y el texto llega a la aplicación que estás usando.](./assets/org-session.en.avif)
+
 ## De un vistazo
 
 - **Una sola sesión.** El pinyin y la voz se completan en la misma sesión de entrada, sin cambiar entre los dos modos.
@@ -43,6 +45,26 @@
 ## Cómo encaja todo
 
 Frontend nativo → contenedor Gateway → varios contenedores backend (pinyin, voz). El Gateway agrega, selecciona y ordena los resultados y se los devuelve al frontend. Todo excepto el frontend se despliega como contenedores.
+
+![Arquitectura de Pinshuo: frontend nativo, Gateway y contenedores de backend intercambiables para pinyin y voz.](./assets/org-architecture.en.avif)
+
+![Varios motores a la vez: el pinyin se fusiona en una sola lista de candidatos; la voz se une o se somete a una tarjeta de elección.](./assets/org-multi.en.avif)
+
+## Preguntas frecuentes
+
+**¿Por qué contenerizar un método de entrada?**
+
+El Gateway y los motores de backend se ejecutan como contenedores; el frontend sigue siendo nativo porque se integra en el framework de métodos de entrada de tu sistema. Así puedes cambiar un motor sin tocar el frontend, un motor averiado no detiene la escritura (comprobaciones de estado, respaldo por tiempo de espera, reconexión) y los backends pueden estar en esta máquina, en la red local o en remoto. El precio: podman sin privilegios, algo más de memoria y unos milisegundos más por tecla (medido una sola vez, en una sola máquina: unos 3,4 a 4,5 ms en la parte del motor).
+
+**¿En qué se diferencia Pinshuo mini del Pinshuo completo?**
+
+[Pinshuo mini](https://github.com/Pinshuo-org/pinshuo-mini) es la versión reducida: solo pinyin, un único backend de pinyin a la vez (Wanxiang por defecto), candidatos en la ventana propia de cada framework, sin proceso auxiliar de interfaz y todavía en versión de prueba. El Pinshuo completo reúne pinyin y voz en una sola sesión, deja que cada uno use varios motores a la vez y elige el mejor resultado, y tiene un proceso auxiliar que dibuja las tarjetas de candidatos y el panel de voz. El protocolo de mini es un subconjunto del completo, y ambos pueden instalarse a la vez.
+
+**¿Cuál debería instalar?**
+
+Entrada de voz o varios motores a la vez: el Pinshuo completo (de momento la voz solo está en Linux). Solo pinyin, o para ver cómo es «frontend y motor por separado»: Pinshuo mini. Solo un buen pinyin Wanxiang: instala Wanxiang directamente, que es más sencillo y más maduro.
+
+Más respuestas: [FAQ](https://pinshuo.hagicode.com/en-US/faq/) · [Pinshuo mini frente a instalar Wanxiang directamente](https://pinshuo.hagicode.com/en-US/compare/) (la documentación solo existe por ahora en chino simplificado e inglés).
 
 ## Repositorios
 
