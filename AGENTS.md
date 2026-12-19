@@ -17,7 +17,7 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 
 ## 构建、测试、检查
 
-本仓库没有构建脚本、测试脚本、检查脚本,也没有 CI 配置(无 `.github/workflows`)。验证靠读文件。以下是可以手动运行的只读结构检查,不是仓库内的脚本:
+本仓库没有应用的构建脚本、测试脚本、检查脚本,也没有 CI 检查(无 `.github/workflows`;`.gitea/workflows/sync-main.yml` 只把 `main` 同步到 GitHub)。配图的生成脚本在 `assets-src/`(见下面「配图」)。验证靠读文件。以下是可以手动运行的只读结构检查,不是仓库内的脚本:
 
 - `grep -c '^## ' profile/README*.md`:每个文件应为 5 个二级标题(一览、整体结构、常见问题、仓库、许可证)。
 - `grep -c 'href=' profile/README*.md`:每个文件应为 13 个链接。
