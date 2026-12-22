@@ -2,3 +2,4 @@ skillKits:
   - hagicode-extend: { workflow: local-hub-source }
   - localization
   - writer
+  - newbe:pas-if
