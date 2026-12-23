@@ -19,15 +19,19 @@
 
 <p><strong>ピンインと音声を一つのセッションで。裏のエンジンは差し替え可能。</strong></p>
 
-<p>ピンインと音声が同じセッションを共有し、その裏で動くエンジンを差し替えられる入力メソッドです。</p>
+<p>ピンインと音声が 1 つの入力セッションを共有します。Pinshuo は選んだ複数のエンジンに同時に問い合わせ、もっとも可能性の高い結果を先頭に置きます。エンジンは差し替えも追加もできます。</p>
 
 <p>
-  <a href="https://pinshuo.hagicode.com/en-US/product-overview/"><strong>製品概要</strong></a>
+  <a href="https://pinshuo.hagicode.com/en-US/download/"><strong>ダウンロードとインストール</strong></a>
+  ·
+  <a href="https://pinshuo.hagicode.com/en-US/product-overview/">製品概要</a>
   ·
   <a href="https://pinshuo.hagicode.com/en-US/">ドキュメント</a>
   ·
   <a href="https://github.com/Pinshuo-org/pinshuo">ソースコード</a>
 </p>
+
+<p>音声入力は現在 Linux のみ。Windows はピンインのみで、macOS は予定段階です。</p>
 
 </div>
 
@@ -54,7 +58,7 @@
 
 **なぜ入力メソッドをコンテナ化するのですか?**
 
-Gateway と各バックエンドエンジンはコンテナで動き、フロントエンドはシステムの入力メソッドフレームワークに組み込むためネイティブのままです。これにより、フロントエンドに手を入れずにエンジンを入れ替えられ、1 つのエンジンの不調が入力を止めず(ヘルスチェック、タイムアウト時のフォールバック、再接続)、バックエンドをこのマシン・LAN・リモートのどこにでも置けます。代償は、rootless podman が必要なこと、メモリの追加消費、キーごとに数ミリ秒の増加です(1 台のマシンで 1 回だけ測定:エンジン部分で約 3.4〜4.5 ms)。
+Gateway と各バックエンドエンジンはコンテナで動き、フロントエンドはシステムの入力メソッドフレームワークに組み込むためネイティブのままです。これにより、フロントエンドに手を入れずにエンジンを入れ替えられ、1 つのエンジンの不調が入力を止めず(ヘルスチェック、タイムアウト時のフォールバック、再接続)、バックエンドをこのマシン・LAN・リモートのどこにでも置けます。代償は、rootless podman が必要なこと、メモリの追加消費、キーごとに数ミリ秒の増加です([1 台のマシンで 1 回だけ測定](https://pinshuo.hagicode.com/en-US/compare/measurements/):エンジン部分で約 3.4〜4.5 ms)。
 
 **Pinshuo mini とフル版の Pinshuo はどう違いますか?**
 
@@ -71,8 +75,13 @@ Gateway と各バックエンドエンジンはコンテナで動き、フロン
 | リポジトリ | 内容 |
 | --- | --- |
 | [pinshuo](https://github.com/Pinshuo-org/pinshuo) | 製品本体:プロトコル契約、Gateway、バックエンド、フロントエンド。 |
+| [pinshuo-mini](https://github.com/Pinshuo-org/pinshuo-mini) | 軽量版:ピンインのみ、Wanxiang バックエンド 1 つ、音声と UI ヘルパーなし。 |
+| [pinshuo-rime-themes](https://github.com/Pinshuo-org/pinshuo-rime-themes) | Rime の候補ウィンドウ用テーマ。小狼毫(Windows)、鼠鬚管(macOS)、fcitx5-rime(Linux)向けで、配色は Pinshuo と同じです。 |
+| [pinshuo-release-kit](https://github.com/Pinshuo-org/pinshuo-release-kit) | CI プラットフォームに依存しない、チャネルごとのパッケージングとリリースのスクリプト。 |
 | [Pinshuo.Docs](https://github.com/Pinshuo-org/Pinshuo.Docs) | ドキュメントサイト。公開先: [pinshuo.hagicode.com](https://pinshuo.hagicode.com)。 |
 
-## ライセンス
+## サポートとライセンス
+
+質問と不具合:[Issues](https://github.com/Pinshuo-org/pinshuo/issues)。各リリースとチェックサム:[Releases](https://github.com/Pinshuo-org/pinshuo/releases)。
 
 Pinshuo のリポジトリは Apache-2.0 で公開しています。各リポジトリの `LICENSE` を参照してください。

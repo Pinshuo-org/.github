@@ -19,15 +19,19 @@
 
 <p><strong>One session for pinyin and voice. Swap the engines behind it.</strong></p>
 
-<p>An input method where pinyin and voice share one session, and the engines behind it are replaceable.</p>
+<p>Pinyin and voice share one input session. Pinshuo asks the engines you choose at the same time and puts the most likely result first. Swap engines, or add your own.</p>
 
 <p>
-  <a href="https://pinshuo.hagicode.com/en-US/product-overview/"><strong>Product Overview</strong></a>
+  <a href="https://pinshuo.hagicode.com/en-US/download/"><strong>Download and Install</strong></a>
+  ·
+  <a href="https://pinshuo.hagicode.com/en-US/product-overview/">Product Overview</a>
   ·
   <a href="https://pinshuo.hagicode.com/en-US/">Docs</a>
   ·
   <a href="https://github.com/Pinshuo-org/pinshuo">Source</a>
 </p>
+
+<p>Voice works on Linux today. Windows has pinyin only; macOS is planned.</p>
 
 </div>
 
@@ -54,7 +58,7 @@ Native frontend → Gateway container → several backend containers (pinyin, vo
 
 **Why containerize an input method?**
 
-The Gateway and the backend engines run as containers; the frontend stays native because it plugs into your system's input method framework. That lets you swap an engine without touching the frontend, keeps a failing engine from stalling typing (health checks, timeout fallback, reconnection), and lets backends sit on this machine, the LAN or a remote host. The price: rootless podman, extra memory, and a few extra milliseconds per key (measured once, on one machine: about 3.4 to 4.5 ms for the engine part).
+The Gateway and the backend engines run as containers; the frontend stays native because it plugs into your system's input method framework. That lets you swap an engine without touching the frontend, keeps a failing engine from stalling typing (health checks, timeout fallback, reconnection), and lets backends sit on this machine, the LAN or a remote host. The price: rootless podman, extra memory, and a few extra milliseconds per key ([measured once, on one machine](https://pinshuo.hagicode.com/en-US/compare/measurements/): about 3.4 to 4.5 ms for the engine part).
 
 **How does Pinshuo mini differ from the full Pinshuo?**
 
@@ -71,8 +75,13 @@ More answers: [FAQ](https://pinshuo.hagicode.com/en-US/faq/) · [Pinshuo mini vs
 | Repository | What it holds |
 | --- | --- |
 | [pinshuo](https://github.com/Pinshuo-org/pinshuo) | The product: protocol contracts, Gateway, backends and frontends. |
+| [pinshuo-mini](https://github.com/Pinshuo-org/pinshuo-mini) | The trimmed-down version: pinyin only, one Wanxiang backend, no voice and no UI helper. |
+| [pinshuo-rime-themes](https://github.com/Pinshuo-org/pinshuo-rime-themes) | Rime candidate-window themes for Weasel (Windows), Squirrel (macOS) and fcitx5-rime (Linux), in Pinshuo's colours. |
+| [pinshuo-release-kit](https://github.com/Pinshuo-org/pinshuo-release-kit) | Packaging and release scripts for every channel, independent of the CI platform. |
 | [Pinshuo.Docs](https://github.com/Pinshuo-org/Pinshuo.Docs) | The documentation site, published at [pinshuo.hagicode.com](https://pinshuo.hagicode.com). |
 
-## License
+## Support and license
+
+Questions and bugs: [Issues](https://github.com/Pinshuo-org/pinshuo/issues). Every release, with checksums: [Releases](https://github.com/Pinshuo-org/pinshuo/releases).
 
 Pinshuo repositories are released under Apache-2.0, see each repository's `LICENSE`.

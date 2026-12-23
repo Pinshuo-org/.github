@@ -19,15 +19,19 @@
 
 <p><strong>Une seule session pour le pinyin et la voix. Les moteurs derrière sont remplaçables.</strong></p>
 
-<p>Une méthode de saisie où le pinyin et la voix partagent une même session, et dont les moteurs sont remplaçables.</p>
+<p>Le pinyin et la voix partagent une même session de saisie. Pinshuo interroge en même temps les moteurs que vous choisissez et place le résultat le plus probable en tête. Vous pouvez changer de moteur ou ajouter le vôtre.</p>
 
 <p>
-  <a href="https://pinshuo.hagicode.com/en-US/product-overview/"><strong>Présentation du produit</strong></a>
+  <a href="https://pinshuo.hagicode.com/en-US/download/"><strong>Télécharger et installer</strong></a>
+  ·
+  <a href="https://pinshuo.hagicode.com/en-US/product-overview/">Présentation du produit</a>
   ·
   <a href="https://pinshuo.hagicode.com/en-US/">Documentation</a>
   ·
   <a href="https://github.com/Pinshuo-org/pinshuo">Code source</a>
 </p>
+
+<p>La voix fonctionne aujourd'hui sous Linux uniquement. Windows n'a que le pinyin ; macOS est prévu.</p>
 
 </div>
 
@@ -54,7 +58,7 @@ Frontend natif → conteneur Gateway → plusieurs conteneurs backend (pinyin, v
 
 **Pourquoi conteneuriser une méthode de saisie ?**
 
-La Gateway et les moteurs de backend tournent dans des conteneurs ; le frontend reste natif, car il s'intègre au framework de méthode de saisie de votre système. On peut ainsi changer de moteur sans toucher au frontend, un moteur défaillant ne bloque pas la saisie (contrôles de santé, repli sur délai dépassé, reconnexion), et les backends peuvent se trouver sur cette machine, sur le réseau local ou à distance. Le prix : podman sans privilèges, un peu de mémoire en plus et quelques millisecondes de plus par touche (mesuré une seule fois, sur une seule machine : environ 3,4 à 4,5 ms pour la partie moteur).
+La Gateway et les moteurs de backend tournent dans des conteneurs ; le frontend reste natif, car il s'intègre au framework de méthode de saisie de votre système. On peut ainsi changer de moteur sans toucher au frontend, un moteur défaillant ne bloque pas la saisie (contrôles de santé, repli sur délai dépassé, reconnexion), et les backends peuvent se trouver sur cette machine, sur le réseau local ou à distance. Le prix : podman sans privilèges, un peu de mémoire en plus et quelques millisecondes de plus par touche ([mesuré une seule fois, sur une seule machine](https://pinshuo.hagicode.com/en-US/compare/measurements/) : environ 3,4 à 4,5 ms pour la partie moteur).
 
 **En quoi Pinshuo mini diffère-t-il du Pinshuo complet ?**
 
@@ -71,8 +75,13 @@ Plus de réponses : [FAQ](https://pinshuo.hagicode.com/en-US/faq/) · [Pinshuo m
 | Dépôt | Contenu |
 | --- | --- |
 | [pinshuo](https://github.com/Pinshuo-org/pinshuo) | Le produit : contrats de protocole, Gateway, backends et frontends. |
+| [pinshuo-mini](https://github.com/Pinshuo-org/pinshuo-mini) | La version allégée : pinyin seulement, un backend Wanxiang, sans voix ni assistant d'interface. |
+| [pinshuo-rime-themes](https://github.com/Pinshuo-org/pinshuo-rime-themes) | Thèmes de fenêtre de candidats Rime pour Weasel (Windows), Squirrel (macOS) et fcitx5-rime (Linux), aux couleurs de Pinshuo. |
+| [pinshuo-release-kit](https://github.com/Pinshuo-org/pinshuo-release-kit) | Scripts d'empaquetage et de publication pour chaque canal, indépendants de la plateforme de CI. |
 | [Pinshuo.Docs](https://github.com/Pinshuo-org/Pinshuo.Docs) | Le site de documentation, publié sur [pinshuo.hagicode.com](https://pinshuo.hagicode.com). |
 
-## Licence
+## Support et licence
+
+Questions et bogues : [Issues](https://github.com/Pinshuo-org/pinshuo/issues). Toutes les versions, avec sommes de contrôle : [Releases](https://github.com/Pinshuo-org/pinshuo/releases).
 
 Les dépôts Pinshuo sont publiés sous Apache-2.0, voir le fichier `LICENSE` de chaque dépôt.

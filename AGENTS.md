@@ -12,6 +12,7 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 - `profile/README.<locale>.md`:其余 9 个语言版本(zh-CN、zh-Hant、ja-JP、ko-KR、de-DE、fr-FR、es-ES、pt-BR、ru-RU)。
 - `profile/assets/`:`logo.svg` 和 `avatar.png`(500×500 PNG),以及三张主页配图 `org-session`、`org-architecture`、`org-multi`(AVIF,每张有 `.zh` 和 `.en` 两个版本)。
 - `assets-src/`:三张配图的生成脚本(见下面「配图」)。
+- `PRODUCT.md`:主页的产品简报(受众、目的、定位、运行环境、手头证据)。改主页文案前先读它,产品定位变了先改它。
 - `LICENSE`(Apache-2.0)、`NOTICE`:许可证与版权声明。
 - `README.md`:本仓库自身的说明,不显示在组织主页上。
 
@@ -19,8 +20,8 @@ Pinshuo-org 的 `.github` 仓库:组织主页(`profile/README*.md`,10 个语言�
 
 本仓库没有应用的构建脚本、测试脚本、检查脚本,也没有 CI 检查(无 `.github/workflows`;`.gitea/workflows/sync-main.yml` 只把 `main` 同步到 GitHub)。配图的生成脚本在 `assets-src/`(见下面「配图」)。验证靠读文件。以下是可以手动运行的只读结构检查,不是仓库内的脚本:
 
-- `grep -c '^## ' profile/README*.md`:每个文件应为 5 个二级标题(一览、整体结构、常见问题、仓库、许可证)。
-- `grep -c 'href=' profile/README*.md`:每个文件应为 13 个链接。
+- `grep -c '^## ' profile/README*.md`:每个文件应为 5 个二级标题(一览、整体结构、常见问题、仓库、支持与许可证)。
+- `grep -c 'href=' profile/README*.md`:每个文件应为 14 行(首屏第一个链接是「下载与安装」)。
 - `file profile/assets/avatar.png`:应为 `500 x 500`。
 - `grep -c 'assets/org-' profile/README*.md`:每个文件应为 3(三张配图)。
 
@@ -44,6 +45,9 @@ export EPIC_SKILL=<epic-infographics 技能目录>   # 要装过 playwright 和 
 
 - 10 个语言版本的结构保持一致:相同的二级标题数量、相同的语言切换链接行、相同位置的三张配图。改一个版本,同步改全部 10 个。
 - 「常见问题」一节是 3 问 3 答,事实来自文档站 FAQ(`Pinshuo.Docs` 的 `faq/`),改其中一边要同步另一边和全部 10 个语言版本。数字(如每个键多约 3.4 到 4.5 毫秒)只引用文档站「实测数据」里已有的单机实测,不要写成「感觉不到差别」。
+- 首屏顺序:加粗的一句话、介绍、「下载与安装 · 产品概览 · 文档 · 源码」、平台说明(语音目前只在 Linux,Windows 只有拼音,macOS 计划中)。平台情况变了,以文档站首页 `Pinshuo.Docs` 的 `src/data/home.ts` 为准,同步改全部 10 个版本。
+- 「仓库」表列出组织里所有公开仓库(`.github` 除外),新增或归档公开仓库时同步改。
+- 版本号变得很快,主页不写版本号,只链到 Releases。实测数字必须带条件并链到文档站「实测数据」(`compare/measurements/`)。
 - 文档链接:zh-CN 版指向中文路径(`https://pinshuo.hagicode.com/`、`/product-overview/`),其余版本指向 `/en-US/`,因为文档站目前只有简体中文和英文。
 - 各语言版本用各自的语言写;本文件与根目录 `README.md` 用中文。
 

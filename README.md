@@ -7,6 +7,7 @@ Pinshuo(拼说)的 GitHub 组织主页和社区公共文件。组织页面上访
 - `profile/`:组织主页。`README.md` 是英文版,另有 9 个语言版本 `README.<locale>.md`:zh-CN、zh-Hant、ja-JP、ko-KR、de-DE、fr-FR、es-ES、pt-BR、ru-RU。
 - `profile/assets/`:`logo.svg` 是主页顶部的标志,`avatar.png`(500×500)是组织头像的上传用图。两者都来自 `Pinshuo.Docs` 的标志(`public/logo.svg`),换标志时一起更新。
 - `profile/assets/org-*.avif`:主页的三张配图,每张中英文各一份,由 `assets-src/` 里的脚本生成。
+- `PRODUCT.md`:主页的产品简报,改文案前先读。
 
 ## 维护
 

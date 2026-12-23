@@ -19,15 +19,19 @@
 
 <p><strong>병음과 음성을 하나의 세션으로. 뒤의 엔진은 교체할 수 있습니다.</strong></p>
 
-<p>병음과 음성이 하나의 세션을 공유하고, 그 뒤의 엔진을 교체할 수 있는 입력기입니다.</p>
+<p>병음과 음성이 하나의 입력 세션을 공유합니다. Pinshuo는 선택한 여러 엔진에 동시에 물어보고 가장 가능성 높은 결과를 맨 앞에 둡니다. 엔진은 바꿀 수도, 직접 추가할 수도 있습니다.</p>
 
 <p>
-  <a href="https://pinshuo.hagicode.com/en-US/product-overview/"><strong>제품 개요</strong></a>
+  <a href="https://pinshuo.hagicode.com/en-US/download/"><strong>다운로드와 설치</strong></a>
+  ·
+  <a href="https://pinshuo.hagicode.com/en-US/product-overview/">제품 개요</a>
   ·
   <a href="https://pinshuo.hagicode.com/en-US/">문서</a>
   ·
   <a href="https://github.com/Pinshuo-org/pinshuo">소스 코드</a>
 </p>
+
+<p>음성 입력은 현재 Linux에서만 됩니다. Windows는 병음만 지원하고, macOS는 계획 중입니다.</p>
 
 </div>
 
@@ -54,7 +58,7 @@
 
 **입력기를 왜 컨테이너로 만드나요?**
 
-Gateway와 각 백엔드 엔진은 컨테이너로 실행되고, 프런트엔드는 시스템의 입력기 프레임워크에 붙어야 하므로 네이티브로 남습니다. 덕분에 프런트엔드를 건드리지 않고 엔진을 바꿀 수 있고, 엔진 하나가 고장 나도 입력이 멈추지 않으며(상태 점검, 시간 초과 시 대체, 재연결), 백엔드를 이 컴퓨터, LAN, 원격 어디에나 둘 수 있습니다. 대가는 rootless podman 설치, 추가 메모리, 키마다 몇 밀리초 증가입니다(한 대의 컴퓨터에서 한 번만 측정: 엔진 구간 약 3.4~4.5 ms).
+Gateway와 각 백엔드 엔진은 컨테이너로 실행되고, 프런트엔드는 시스템의 입력기 프레임워크에 붙어야 하므로 네이티브로 남습니다. 덕분에 프런트엔드를 건드리지 않고 엔진을 바꿀 수 있고, 엔진 하나가 고장 나도 입력이 멈추지 않으며(상태 점검, 시간 초과 시 대체, 재연결), 백엔드를 이 컴퓨터, LAN, 원격 어디에나 둘 수 있습니다. 대가는 rootless podman 설치, 추가 메모리, 키마다 몇 밀리초 증가입니다([한 대의 컴퓨터에서 한 번만 측정](https://pinshuo.hagicode.com/en-US/compare/measurements/): 엔진 구간 약 3.4~4.5 ms).
 
 **Pinshuo mini와 전체 버전 Pinshuo는 무엇이 다른가요?**
 
@@ -71,8 +75,13 @@ Gateway와 각 백엔드 엔진은 컨테이너로 실행되고, 프런트엔드
 | 저장소 | 내용 |
 | --- | --- |
 | [pinshuo](https://github.com/Pinshuo-org/pinshuo) | 제품 본체: 프로토콜 계약, Gateway, 백엔드, 프런트엔드. |
+| [pinshuo-mini](https://github.com/Pinshuo-org/pinshuo-mini) | 축소판: 병음만, Wanxiang 백엔드 하나, 음성과 UI 도우미 없음. |
+| [pinshuo-rime-themes](https://github.com/Pinshuo-org/pinshuo-rime-themes) | Rime 후보 창 테마. Weasel(Windows), Squirrel(macOS), fcitx5-rime(Linux)용이며 색상은 Pinshuo와 같습니다. |
+| [pinshuo-release-kit](https://github.com/Pinshuo-org/pinshuo-release-kit) | CI 플랫폼에 의존하지 않는 채널별 패키징·릴리스 스크립트. |
 | [Pinshuo.Docs](https://github.com/Pinshuo-org/Pinshuo.Docs) | 문서 사이트. 게시 주소: [pinshuo.hagicode.com](https://pinshuo.hagicode.com). |
 
-## 라이선스
+## 지원과 라이선스
+
+질문과 버그: [Issues](https://github.com/Pinshuo-org/pinshuo/issues). 릴리스별 패키지와 체크섬: [Releases](https://github.com/Pinshuo-org/pinshuo/releases).
 
 Pinshuo 저장소는 Apache-2.0으로 공개되어 있습니다. 각 저장소의 `LICENSE`를 참고하세요.

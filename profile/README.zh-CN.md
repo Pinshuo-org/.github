@@ -19,15 +19,19 @@
 
 <p><strong>拼音和语音共用一个会话,后端可替换。</strong></p>
 
-<p>拼音和语音在同一个输入会话里完成,背后的引擎可以替换的输入法。</p>
+<p>拼音和语音共用一个输入会话。拼说同时询问你选的多个引擎,把最可能对的结果排在前面。引擎可以换,也可以自己加。</p>
 
 <p>
-  <a href="https://pinshuo.hagicode.com/product-overview/"><strong>产品概览</strong></a>
+  <a href="https://pinshuo.hagicode.com/download/"><strong>下载与安装</strong></a>
+  ·
+  <a href="https://pinshuo.hagicode.com/product-overview/">产品概览</a>
   ·
   <a href="https://pinshuo.hagicode.com/">文档</a>
   ·
   <a href="https://github.com/Pinshuo-org/pinshuo">源码</a>
 </p>
+
+<p>语音目前只在 Linux 上可用。Windows 只有拼音,macOS 在计划中。</p>
 
 </div>
 
@@ -54,7 +58,7 @@
 
 **为什么要把输入法容器化?**
 
-Gateway 和各个后端引擎以容器运行;前端要接系统的输入法框架,所以保持原生。这样换引擎不用动前端,一个引擎出问题不会拖住打字(健康检查、超时降级、断线重连),后端也可以在本机、局域网或远端。代价是要装 rootless podman、多占一些内存,每个键多几毫秒(只在一台机器上测过一次:引擎一段约多 3.4 到 4.5 毫秒)。
+Gateway 和各个后端引擎以容器运行;前端要接系统的输入法框架,所以保持原生。这样换引擎不用动前端,一个引擎出问题不会拖住打字(健康检查、超时降级、断线重连),后端也可以在本机、局域网或远端。代价是要装 rootless podman、多占一些内存,每个键多几毫秒([只在一台机器上测过一次](https://pinshuo.hagicode.com/compare/measurements/):引擎一段约多 3.4 到 4.5 毫秒)。
 
 **拼说mini 和完整版拼说有什么区别?**
 
@@ -71,8 +75,13 @@ Gateway 和各个后端引擎以容器运行;前端要接系统的输入法框�
 | 仓库 | 内容 |
 | --- | --- |
 | [pinshuo](https://github.com/Pinshuo-org/pinshuo) | 产品本身:协议契约、Gateway、后端和前端。 |
+| [pinshuo-mini](https://github.com/Pinshuo-org/pinshuo-mini) | 精简版:只有拼音,一个万象后端,没有语音和 UI 助手。 |
+| [pinshuo-rime-themes](https://github.com/Pinshuo-org/pinshuo-rime-themes) | Rime 候选窗主题,适用于小狼毫(Windows)、鼠须管(macOS)和 fcitx5-rime(Linux),配色与拼说一致。 |
+| [pinshuo-release-kit](https://github.com/Pinshuo-org/pinshuo-release-kit) | 多渠道打包与发布脚本,不依赖特定的 CI 平台。 |
 | [Pinshuo.Docs](https://github.com/Pinshuo-org/Pinshuo.Docs) | 文档站,发布在 [pinshuo.hagicode.com](https://pinshuo.hagicode.com)。 |
 
-## 许可证
+## 支持与许可证
+
+问题和缺陷:[Issues](https://github.com/Pinshuo-org/pinshuo/issues)。各版本的安装包和校验文件:[Releases](https://github.com/Pinshuo-org/pinshuo/releases)。
 
 Pinshuo 的仓库使用 Apache-2.0,见各仓库的 `LICENSE`。
